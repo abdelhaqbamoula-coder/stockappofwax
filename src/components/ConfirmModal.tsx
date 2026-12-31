@@ -40,7 +40,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#202124]/50 p-0 sm:p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 p-0 sm:p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-modal-title"
@@ -50,21 +50,21 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
         }
       }}
     >
-      <div className="w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl bg-white border border-neutral-200 p-6 shadow-xl">
+      <div className="w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl bg-[#151518] border border-[#29292D] p-6 shadow-2xl">
         <h2
           id="confirm-modal-title"
-          className="text-lg font-semibold tracking-tight text-[#202124]"
+          className="text-lg font-semibold tracking-tight text-white"
         >
           {title}
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-neutral-600">{message}</p>
+        <p className="mt-2 text-sm leading-relaxed text-[#B9B9BD]">{message}</p>
 
         <div className="mt-6 flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5">
           <button
             type="button"
             disabled={busy}
             onClick={onCancel}
-            className="min-h-[44px] w-full sm:w-auto rounded-lg border border-neutral-300 bg-white px-4 text-sm font-medium text-[#202124] transition-colors hover:bg-neutral-50 disabled:opacity-50"
+            className="min-h-[44px] w-full sm:w-auto rounded-xl border border-[#29292D] bg-[#0F0F12] px-4 text-sm font-medium text-[#B9B9BD] transition-colors hover:text-white hover:border-[#404048] disabled:opacity-50 cursor-pointer"
           >
             {t.common.cancel}
           </button>
@@ -72,10 +72,10 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
             type="button"
             disabled={busy}
             onClick={onConfirm}
-            className={`min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold transition-colors disabled:opacity-50 ${
+            className={`min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors disabled:opacity-50 cursor-pointer ${
               destructive
-                ? 'bg-[#991B1B] text-white hover:bg-[#7F1D1D]'
-                : 'bg-[#C9A227] text-[#202124] hover:bg-[#9F7A16] hover:text-white'
+                ? 'bg-[#B91C1C] text-white hover:bg-[#DC2626]'
+                : 'bg-[#C9A227] text-[#0B0B0D] hover:bg-[#D8B45A]'
             }`}
           >
             {busy && <Loader2 className="h-4 w-4 animate-spin" />}

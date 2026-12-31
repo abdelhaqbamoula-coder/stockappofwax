@@ -68,7 +68,7 @@ export const NoteModal: React.FC<NoteModalProps> = ({ isOpen, editingNote, onClo
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#202124]/50 p-0 sm:p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 p-0 sm:p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="note-modal-title"
@@ -78,11 +78,11 @@ export const NoteModal: React.FC<NoteModalProps> = ({ isOpen, editingNote, onClo
         }
       }}
     >
-      <div className="w-full sm:max-w-lg max-h-[92dvh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-white border border-[#EAE8E1] shadow-xl">
-        <div className="flex items-center justify-between border-b border-[#EAE8E1] px-6 py-4">
+      <div className="w-full sm:max-w-lg max-h-[92dvh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-[#151518] border border-[#29292D] shadow-2xl">
+        <div className="flex items-center justify-between border-b border-[#29292D] px-6 py-4">
           <h2
             id="note-modal-title"
-            className="text-lg font-semibold tracking-tight text-[#202124]"
+            className="text-lg font-semibold tracking-tight text-white"
           >
             {editingNote ? t.notes.editNote : t.notes.addNote}
           </h2>
@@ -91,7 +91,7 @@ export const NoteModal: React.FC<NoteModalProps> = ({ isOpen, editingNote, onClo
             disabled={isMutating}
             onClick={onClose}
             aria-label={t.common.close}
-            className="flex h-11 w-11 items-center justify-center rounded-xl text-[#777777] transition-colors hover:bg-[#F7F7F5] hover:text-[#202124]"
+            className="flex h-11 w-11 items-center justify-center rounded-xl text-[#B9B9BD] transition-colors hover:bg-[#1F1F24] hover:text-white cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -102,7 +102,7 @@ export const NoteModal: React.FC<NoteModalProps> = ({ isOpen, editingNote, onClo
           <div>
             <label
               htmlFor="note-date"
-              className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#777777]"
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em] text-[#B9B9BD]"
             >
               {t.notes.date}
             </label>
@@ -112,14 +112,14 @@ export const NoteModal: React.FC<NoteModalProps> = ({ isOpen, editingNote, onClo
               required
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="h-11 w-full rounded-xl border border-[#EAE8E1] bg-white px-3.5 text-sm text-[#202124] tabular-nums focus:border-[#9F7A16] focus:outline-none focus:ring-2 focus:ring-[#E6D28A]"
+              className="h-11 w-full rounded-xl border border-[#29292D] bg-[#0F0F12] px-3.5 text-sm text-white tabular-nums focus:border-[#C9A227] focus:outline-none focus:ring-2 focus:ring-[#C9A227]/25"
             />
           </div>
 
           <div>
             <label
               htmlFor="note-partner"
-              className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#777777]"
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em] text-[#B9B9BD]"
             >
               {t.notes.partnerName}
             </label>
@@ -130,14 +130,14 @@ export const NoteModal: React.FC<NoteModalProps> = ({ isOpen, editingNote, onClo
               value={partnerName}
               onChange={(e) => setPartnerName(e.target.value)}
               placeholder={t.notes.partnerPlaceholder}
-              className="h-11 w-full rounded-xl border border-[#EAE8E1] bg-white px-3.5 text-sm text-[#202124] placeholder:text-[#999999] focus:border-[#9F7A16] focus:outline-none focus:ring-2 focus:ring-[#E6D28A]"
+              className="h-11 w-full rounded-xl border border-[#29292D] bg-[#0F0F12] px-3.5 text-sm text-white placeholder:text-[#7D7D84] focus:border-[#C9A227] focus:outline-none focus:ring-2 focus:ring-[#C9A227]/25"
             />
           </div>
 
           <div>
             <label
               htmlFor="note-content"
-              className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#777777]"
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em] text-[#B9B9BD]"
             >
               {t.notes.noteContent}
             </label>
@@ -148,12 +148,12 @@ export const NoteModal: React.FC<NoteModalProps> = ({ isOpen, editingNote, onClo
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder={t.notes.notePlaceholder}
-              className="w-full resize-none rounded-xl border border-[#EAE8E1] bg-white px-3.5 py-2.5 text-sm leading-relaxed text-[#202124] placeholder:text-[#999999] focus:border-[#9F7A16] focus:outline-none focus:ring-2 focus:ring-[#E6D28A]"
+              className="w-full resize-none rounded-xl border border-[#29292D] bg-[#0F0F12] px-3.5 py-2.5 text-sm leading-relaxed text-white placeholder:text-[#7D7D84] focus:border-[#C9A227] focus:outline-none focus:ring-2 focus:ring-[#C9A227]/25"
             />
           </div>
 
           {validationError && (
-            <p className="text-xs font-medium text-[#991B1B]">{validationError}</p>
+            <p className="text-xs font-medium text-[#F87171]">{validationError}</p>
           )}
 
           <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 pt-2">
@@ -161,14 +161,14 @@ export const NoteModal: React.FC<NoteModalProps> = ({ isOpen, editingNote, onClo
               type="button"
               disabled={isMutating}
               onClick={onClose}
-              className="min-h-[44px] w-full sm:w-auto rounded-xl border border-[#EAE8E1] bg-white px-5 text-sm font-medium text-[#202124] transition-colors hover:bg-[#F7F7F5] disabled:opacity-50"
+              className="min-h-[44px] w-full sm:w-auto rounded-xl border border-[#29292D] bg-[#0F0F12] px-5 text-sm font-medium text-[#B9B9BD] transition-colors hover:text-white hover:border-[#404048] disabled:opacity-50 cursor-pointer"
             >
               {t.common.cancel}
             </button>
             <button
               type="submit"
               disabled={isMutating}
-              className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#C9A227] px-6 text-sm font-semibold text-[#202124] transition-colors hover:bg-[#9F7A16] hover:text-white disabled:opacity-50"
+              className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#C9A227] px-6 text-sm font-semibold text-[#0B0B0D] transition-colors hover:bg-[#D8B45A] disabled:opacity-50 cursor-pointer"
             >
               {isMutating && <Loader2 className="h-4 w-4 animate-spin" />}
               <span>{t.common.save}</span>

@@ -2,13 +2,14 @@
 
 @theme {
   --color-gold: #C9A227;
-  --color-gold-dark: #9F7A16;
-  --color-gold-soft: #E6D28A;
-  --color-ink: #202124;
-  --color-muted: #777777;
-  --color-border: #EAE8E1;
-  --color-surface: #FFFFFF;
-  --color-canvas: #F7F7F5;
+  --color-gold-metallic: #D8B45A;
+  --color-gold-soft: #E8D69C;
+  --color-magenta: #E91E63;
+  --color-ink: #FFFFFF;
+  --color-muted: #B9B9BD;
+  --color-border: #29292D;
+  --color-surface: #151518;
+  --color-canvas: #0B0B0D;
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -16,8 +17,9 @@
 
 @layer base {
   html {
-    background-color: #F7F7F5;
-    color: #202124;
+    background-color: #0B0B0D;
+    color: #FFFFFF;
+    color-scheme: dark;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -25,8 +27,8 @@
 
   body {
     overflow-x: hidden;
-    background-color: #F7F7F5;
-    color: #202124;
+    background-color: #0B0B0D;
+    color: #FFFFFF;
   }
 
   h1, h2, h3 {

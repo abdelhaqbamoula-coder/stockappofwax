@@ -20,20 +20,20 @@ export const ToastContainer: React.FC = () => {
           <div
             key={toast.id}
             role="status"
-            className={`pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-xl border text-sm font-medium shadow-md transition-opacity duration-150 ${
+            className={`pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-xl border text-sm font-medium shadow-xl transition-opacity duration-150 ${
               isSuccess
-                ? 'bg-[#202124] text-[#FFFFFF] border-[#33353A]'
+                ? 'bg-[#151518] text-white border-[#C9A227]/45'
                 : isError
-                ? 'bg-[#991B1B] text-[#FFFFFF] border-[#7F1D1D]'
-                : 'bg-[#FFFFFF] text-[#202124] border-[#EAE8E1]'
+                ? 'bg-[#241315] text-[#FCA5A5] border-[#7F2F36]'
+                : 'bg-[#151518] text-white border-[#29292D]'
             }`}
           >
             {isSuccess ? (
-              <CheckCircle2 className="w-4 h-4 text-[#C9A227] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[#D8B45A] shrink-0 mt-0.5" />
             ) : isError ? (
-              <AlertCircle className="w-4 h-4 text-[#FCA5A5] shrink-0 mt-0.5" />
+              <AlertCircle className="w-4 h-4 text-[#F87171] shrink-0 mt-0.5" />
             ) : (
-              <Info className="w-4 h-4 text-[#9F7A16] shrink-0 mt-0.5" />
+              <Info className="w-4 h-4 text-[#E8D69C] shrink-0 mt-0.5" />
             )}
             <span className="flex-1 leading-snug">{toast.message}</span>
             <button

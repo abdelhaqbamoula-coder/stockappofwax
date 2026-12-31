@@ -13,9 +13,9 @@ export const OfflineIndicator: React.FC = () => {
     <div
       role="status"
       aria-live="polite"
-      className="bg-[#202124] text-white px-4 py-2 text-xs font-medium flex items-center justify-center gap-2 border-b border-[#33353A]"
+      className="bg-[#151518] text-[#E8D69C] px-4 py-2 text-xs font-medium flex items-center justify-center gap-2 border-b border-[#C9A227]/30"
     >
-      <WifiOff className="h-3.5 w-3.5 text-[#E6D28A] shrink-0" aria-hidden="true" />
+      <WifiOff className="h-3.5 w-3.5 text-[#D8B45A] shrink-0" aria-hidden="true" />
       <span>{t.pwa.offlineBanner}</span>
     </div>
   );

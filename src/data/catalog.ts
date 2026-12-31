@@ -66,12 +66,12 @@ export const PHYSICAL_MACHINES: PhysicalMachineMeta[] = [
 ];
 
 export const MACHINE_CHART_COLORS: Record<PhysicalMachineId, string> = {
-  M1: '#C9A227', // Primary gold
-  M2: '#9F7A16', // Dark gold
-  M3: '#E6D28A', // Soft gold
-  M4: '#202124', // Charcoal
-  M5: '#6B7280', // Slate gray
-  M6: '#A8A29E', // Warm stone
+  M1: '#C9A227', // Premium gold
+  M2: '#D8B45A', // Metallic gold
+  M3: '#E8D69C', // Soft gold
+  M4: '#E91E63', // Signature magenta
+  M5: '#9D6BFF', // Refined violet
+  M6: '#8E8E98', // Brushed platinum
 };
 
 export const MACHINE_CATEGORIES: MachineCategoryMeta[] = [

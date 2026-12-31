@@ -32,7 +32,7 @@ const AppShell: React.FC = () => {
   return (
     <div
       dir={dir}
-      className="min-h-screen bg-[#F7F7F5] text-[#202124] antialiased selection:bg-[#E6D28A]/45 selection:text-[#202124]"
+      className="min-h-screen bg-[#0B0B0D] text-white antialiased selection:bg-[#C9A227]/35 selection:text-white"
     >
       <Navigation
         currentTab={currentTab}
@@ -50,11 +50,11 @@ const AppShell: React.FC = () => {
         {sheetsConnected && syncError && (
           <div
             role="alert"
-            className="w-full border-b border-[#FECACA] bg-[#FEF2F2] px-4 py-2.5 text-xs text-[#991B1B]"
+            className="w-full border-b border-[#5C2429] bg-[#241315] px-4 py-2.5 text-xs text-[#FCA5A5]"
           >
             <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
               <div className="flex min-w-0 items-center gap-2">
-                <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <AlertCircle className="h-4 w-4 shrink-0 text-[#F87171]" aria-hidden="true" />
                 <span className="truncate font-medium">{syncError}</span>
               </div>
               <div className="flex shrink-0 items-center gap-1.5">
@@ -62,16 +62,16 @@ const AppShell: React.FC = () => {
                   type="button"
                   disabled={isSyncing}
                   onClick={() => refreshFromSheets(false)}
-                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#FCA5A5] bg-white px-2.5 text-xs font-semibold text-[#991B1B] transition-colors hover:bg-[#FEE2E2] disabled:opacity-50 cursor-pointer"
+                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#7F2F36] bg-[#151518] px-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#31181B] disabled:opacity-50 cursor-pointer"
                 >
-                  <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
+                  <RefreshCw className={`h-3.5 w-3.5 text-[#F87171] ${isSyncing ? 'animate-spin' : ''}`} />
                   <span>{t.common.retry}</span>
                 </button>
                 <button
                   type="button"
                   onClick={clearSyncError}
                   aria-label={t.common.close}
-                  className="flex h-[34px] w-[34px] items-center justify-center rounded-lg text-[#991B1B] transition-colors hover:bg-[#FEE2E2] cursor-pointer"
+                  className="flex h-[34px] w-[34px] items-center justify-center rounded-lg text-[#FCA5A5] transition-colors hover:bg-[#31181B] cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>

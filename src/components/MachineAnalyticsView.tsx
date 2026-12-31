@@ -307,7 +307,7 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
     <div className="space-y-6 lg:space-y-8">
       {/* Subtitle & Date Range Filter Bar */}
       <div className="space-y-3">
-        <p className="text-sm text-[#777777]">{t.analytics.subtitle}</p>
+        <p className="text-sm text-[#B9B9BD]">{t.analytics.subtitle}</p>
 
         <div className="flex flex-wrap items-center gap-2">
           {filterButtons.map((btn) => {
@@ -320,8 +320,8 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
                 onClick={() => setFilter(btn.id)}
                 className={`min-h-[38px] px-3.5 rounded-xl text-xs font-semibold border transition-colors whitespace-nowrap cursor-pointer ${
                   active
-                    ? 'bg-[#202124] border-[#202124] text-white'
-                    : 'bg-white border-[#EAE8E1] text-[#555555] hover:text-[#202124] hover:border-[#D0CEC4]'
+                    ? 'bg-[#C9A227] border-[#C9A227] text-[#0B0B0D]'
+                    : 'bg-[#151518] border-[#29292D] text-[#B9B9BD] hover:text-white hover:border-[#C9A227]/40'
                 }`}
               >
                 {btn.label}
@@ -331,11 +331,11 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
         </div>
 
         {filter === 'custom' && (
-          <div className="flex flex-wrap items-end gap-3 bg-white border border-[#EAE8E1] rounded-2xl p-4">
+          <div className="flex flex-wrap items-end gap-3 bg-[#151518] border border-[#29292D] rounded-2xl p-4">
             <div className="flex-1 min-w-[140px]">
               <label
                 htmlFor="analytics-custom-from"
-                className="block text-[11px] font-semibold uppercase tracking-wide text-[#777777] mb-1"
+                className="block text-[11px] font-semibold uppercase tracking-wide text-[#B9B9BD] mb-1"
               >
                 {t.analytics.filters.from}
               </label>
@@ -344,13 +344,13 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
                 type="date"
                 value={customFrom}
                 onChange={(e) => setCustomFrom(e.target.value)}
-                className="h-10 w-full rounded-xl border border-[#EAE8E1] bg-white px-3 text-sm tabular-nums text-[#202124] focus:border-[#C9A227] focus:outline-none focus:ring-2 focus:ring-[#E6D28A]"
+                className="h-10 w-full rounded-xl border border-[#29292D] bg-[#0F0F12] px-3 text-sm tabular-nums text-white focus:border-[#C9A227] focus:outline-none focus:ring-2 focus:ring-[#C9A227]/25"
               />
             </div>
             <div className="flex-1 min-w-[140px]">
               <label
                 htmlFor="analytics-custom-to"
-                className="block text-[11px] font-semibold uppercase tracking-wide text-[#777777] mb-1"
+                className="block text-[11px] font-semibold uppercase tracking-wide text-[#B9B9BD] mb-1"
               >
                 {t.analytics.filters.to}
               </label>
@@ -359,11 +359,11 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
                 type="date"
                 value={customTo}
                 onChange={(e) => setCustomTo(e.target.value)}
-                className="h-10 w-full rounded-xl border border-[#EAE8E1] bg-white px-3 text-sm tabular-nums text-[#202124] focus:border-[#C9A227] focus:outline-none focus:ring-2 focus:ring-[#E6D28A]"
+                className="h-10 w-full rounded-xl border border-[#29292D] bg-[#0F0F12] px-3 text-sm tabular-nums text-white focus:border-[#C9A227] focus:outline-none focus:ring-2 focus:ring-[#C9A227]/25"
               />
             </div>
             {isCustomRangeInvalid && (
-              <p role="alert" className="w-full text-xs font-medium text-[#991B1B]">
+              <p role="alert" className="w-full text-xs font-medium text-[#F87171]">
                 {t.analytics.invalidDateRange}
               </p>
             )}
@@ -373,61 +373,61 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
 
       {/* Top 4 KPI Summary Cards */}
       <section aria-label="Machine consumption KPIs" className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="bg-white border border-[#EAE8E1] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2">
-          <span className="text-xs font-medium text-[#777777]">
+        <div className="bg-[#151518] border border-[#29292D] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2 shadow-[0_8px_24px_rgba(0,0,0,0.22)]">
+          <span className="text-xs font-medium text-[#B9B9BD]">
             {t.analytics.kpis.totalConsumed}
           </span>
           <div className="flex items-baseline gap-1.5">
-            <span className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-[#202124]">
+            <span className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-[#E8D69C]">
               {totalPeriodAll}
             </span>
-            <span className="text-xs text-[#777777]">{bottleWord(totalPeriodAll)}</span>
+            <span className="text-xs text-[#B9B9BD]">{bottleWord(totalPeriodAll)}</span>
           </div>
         </div>
 
-        <div className="bg-white border border-[#EAE8E1] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2">
-          <span className="text-xs font-medium text-[#777777]">
+        <div className="bg-[#151518] border border-[#29292D] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2 shadow-[0_8px_24px_rgba(0,0,0,0.22)]">
+          <span className="text-xs font-medium text-[#B9B9BD]">
             {t.analytics.kpis.thisMonth}
           </span>
           <div className="flex items-baseline gap-1.5">
-            <span className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-[#202124]">
+            <span className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-white">
               {thisMonthTotal}
             </span>
-            <span className="text-xs text-[#777777]">{bottleWord(thisMonthTotal)}</span>
+            <span className="text-xs text-[#B9B9BD]">{bottleWord(thisMonthTotal)}</span>
           </div>
         </div>
 
-        <div className="bg-white border border-[#EAE8E1] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2">
-          <span className="text-xs font-medium text-[#777777]">
+        <div className="bg-[#151518] border border-[#29292D] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2 shadow-[0_8px_24px_rgba(0,0,0,0.22)]">
+          <span className="text-xs font-medium text-[#B9B9BD]">
             {t.analytics.kpis.topMachine}
           </span>
           {topMachine ? (
             <div className="min-w-0">
-              <div className="text-sm sm:text-base font-bold text-[#202124] truncate">
+              <div className="text-sm sm:text-base font-bold text-[#D8B45A] truncate">
                 {topMachine.meta.shortName}
               </div>
-              <div className="text-[11px] text-[#777777] truncate tabular-nums">
+              <div className="text-[11px] text-[#B9B9BD] truncate tabular-nums">
                 {topMachine.meta.modelLabel} · {topMachine.qty} {bottleWord(topMachine.qty)}
               </div>
             </div>
           ) : (
-            <div className="text-sm font-semibold text-[#999999]">—</div>
+            <div className="text-sm font-semibold text-[#8A8A90]">—</div>
           )}
         </div>
 
-        <div className="bg-white border border-[#EAE8E1] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2">
-          <span className="text-xs font-medium text-[#777777]">
+        <div className="bg-[#151518] border border-[#29292D] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2 shadow-[0_8px_24px_rgba(0,0,0,0.22)]">
+          <span className="text-xs font-medium text-[#B9B9BD]">
             {t.analytics.kpis.trend}
           </span>
           <div className="flex items-center gap-1.5">
             {trendDelta > 0 ? (
-              <TrendingUp className="w-4 h-4 text-[#9F7A16] shrink-0" />
+              <TrendingUp className="w-4 h-4 text-[#E91E63] shrink-0" />
             ) : trendDelta < 0 ? (
-              <TrendingDown className="w-4 h-4 text-[#166534] shrink-0" />
+              <TrendingDown className="w-4 h-4 text-[#4ADE80] shrink-0" />
             ) : (
-              <Minus className="w-4 h-4 text-[#777777] shrink-0" />
+              <Minus className="w-4 h-4 text-[#8A8A90] shrink-0" />
             )}
-            <span className="text-lg sm:text-xl font-bold font-mono tabular-nums text-[#202124]">
+            <span className="text-lg sm:text-xl font-bold font-mono tabular-nums text-white">
               {trendDelta === 0
                 ? '0'
                 : trendDelta > 0
@@ -435,12 +435,12 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
                 : String(trendDelta)}
             </span>
             {trendPercent !== null && trendDelta !== 0 && (
-              <span className="text-[11px] font-mono text-[#777777]">
+              <span className="text-[11px] font-mono text-[#B9B9BD]">
                 ({trendPercent > 0 ? `+${trendPercent}` : trendPercent}%)
               </span>
             )}
           </div>
-          <span className="text-[11px] text-[#777777]">
+          <span className="text-[11px] text-[#B9B9BD]">
             {trendDelta === 0 ? t.analytics.kpis.stable : t.analytics.kpis.vsPreviousMonth}
           </span>
         </div>
@@ -448,20 +448,20 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
 
       {/* Honest Empty State if no machine-assigned records exist in this period */}
       {totalAssigned === 0 && (
-        <div className="bg-white border border-[#EAE8E1] rounded-2xl px-6 py-10 text-center space-y-3">
-          <BarChart3 className="w-8 h-8 text-[#9F7A16] mx-auto opacity-80" aria-hidden="true" />
+        <div className="bg-[#151518] border border-[#29292D] rounded-2xl px-6 py-10 text-center space-y-3">
+          <BarChart3 className="w-8 h-8 text-[#D8B45A] mx-auto opacity-85" aria-hidden="true" />
           <div className="space-y-1">
-            <h2 className="text-base font-bold text-[#202124]">
+            <h2 className="text-base font-bold text-white">
               {t.analytics.emptyTitle}
             </h2>
-            <p className="text-sm text-[#777777] max-w-md mx-auto leading-relaxed">
+            <p className="text-sm text-[#B9B9BD] max-w-md mx-auto leading-relaxed">
               {t.analytics.emptySubtitle}
             </p>
           </div>
           <button
             type="button"
             onClick={() => onNavigate('stock')}
-            className="mt-1 min-h-[44px] px-5 rounded-xl bg-[#C9A227] hover:bg-[#9F7A16] text-[#202124] hover:text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            className="mt-1 min-h-[44px] px-5 rounded-xl bg-[#C9A227] hover:bg-[#D8B45A] text-[#0B0B0D] text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
             <span>{t.analytics.goToStock}</span>
             <ArrowRight className="w-4 h-4 rtl:rotate-180" />
@@ -470,8 +470,8 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
       )}
 
       {/* Individual Machine Statistics — Exact 6 Physical Machines */}
-      <section aria-labelledby="individual-machines-heading" className="space-y-3">
-        <h2 id="individual-machines-heading" className="text-base font-bold text-[#202124]">
+      <section aria-labelledby="individual-machines-heading" className="space-y-3.5">
+        <h2 id="individual-machines-heading" className="text-base font-bold text-white">
           {t.analytics.individualMachines}
         </h2>
 
@@ -486,7 +486,7 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
               <article
                 key={machine.id}
                 id={`machine-card-${machine.id}`}
-                className="bg-white border border-[#EAE8E1] rounded-2xl p-5 flex flex-col gap-4"
+                className="bg-[#151518] border border-[#29292D] rounded-2xl p-5 flex flex-col gap-4 shadow-[0_8px_24px_rgba(0,0,0,0.22)]"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
@@ -496,28 +496,28 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
                         style={{ backgroundColor: color }}
                         aria-hidden="true"
                       />
-                      <h3 className="text-sm font-bold text-[#202124] truncate">
+                      <h3 className="text-sm font-bold text-white truncate">
                         {machine.name}
                       </h3>
                     </div>
-                    <p className="mt-0.5 text-[11px] text-[#777777] pl-4.5 rtl:pl-0 rtl:pr-4.5">
+                    <p className="mt-0.5 text-[11px] text-[#B9B9BD] pl-4.5 rtl:pl-0 rtl:pr-4.5">
                       {machine.supports3kg
                         ? '1.5 kg · 3 kg'
                         : t.analytics.projectOnly15}
                     </p>
                   </div>
                   <div className="text-right rtl:text-left shrink-0">
-                    <div className="text-2xl font-bold font-mono tabular-nums text-[#202124] leading-none">
+                    <div className="text-2xl font-bold font-mono tabular-nums text-white leading-none">
                       {stats.total}
                     </div>
-                    <div className="text-[11px] text-[#777777] mt-0.5 tabular-nums">
+                    <div className="text-[11px] text-[#D8B45A] mt-0.5 tabular-nums">
                       {sharePct}%
                     </div>
                   </div>
                 </div>
 
                 {/* Proportional usage bar */}
-                <div className="h-1.5 w-full rounded-full bg-[#F2F1EC] overflow-hidden">
+                <div className="h-1.5 w-full rounded-full bg-[#242429] overflow-hidden">
                   <div
                     className="h-full rounded-full transition-all duration-300"
                     style={{
@@ -528,37 +528,37 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
                 </div>
 
                 {/* Breakdown grid — never shows 3 kg for Project machines */}
-                <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs pt-1 border-t border-[#F0EEE8]">
+                <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs pt-2 border-t border-[#232328]">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[#777777]">{t.analytics.size15}</span>
-                    <span className="font-mono font-semibold tabular-nums text-[#202124]">
+                    <span className="text-[#B9B9BD]">{t.analytics.size15}</span>
+                    <span className="font-mono font-semibold tabular-nums text-white">
                       {stats.size15}
                     </span>
                   </div>
 
                   {machine.supports3kg ? (
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[#777777]">{t.analytics.size3}</span>
-                      <span className="font-mono font-semibold tabular-nums text-[#202124]">
+                      <span className="text-[#B9B9BD]">{t.analytics.size3}</span>
+                      <span className="font-mono font-semibold tabular-nums text-white">
                         {stats.size3}
                       </span>
                     </div>
                   ) : (
-                    <div className="text-[11px] text-[#999999] text-right rtl:text-left">
+                    <div className="text-[11px] text-[#6F6F76] text-right rtl:text-left">
                       —
                     </div>
                   )}
 
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[#777777]">{t.common.support}</span>
-                    <span className="font-mono font-semibold tabular-nums text-[#202124]">
+                    <span className="text-[#B9B9BD]">{t.common.support}</span>
+                    <span className="font-mono font-semibold tabular-nums text-white">
                       {stats.support}
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[#777777]">{t.common.part}</span>
-                    <span className="font-mono font-semibold tabular-nums text-[#202124]">
+                    <span className="text-[#B9B9BD]">{t.common.part}</span>
+                    <span className="font-mono font-semibold tabular-nums text-white">
                       {stats.part}
                     </span>
                   </div>
@@ -572,25 +572,26 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
       {/* Charts Grid */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5">
         {/* Chart 1: Monthly Consumption per Machine (Stacked Bar) */}
-        <div className="bg-white border border-[#EAE8E1] rounded-2xl p-5 sm:p-6 flex flex-col gap-4 lg:col-span-2">
+        <div className="bg-[#151518] border border-[#29292D] rounded-2xl p-5 sm:p-6 flex flex-col gap-4 lg:col-span-2 shadow-[0_8px_24px_rgba(0,0,0,0.22)]">
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
             <div>
-              <h2 className="text-base font-bold text-[#202124]">
+              <h2 className="text-base font-bold text-white">
                 {t.analytics.charts.monthlyPerMachine}
               </h2>
-              <p className="text-xs text-[#777777] mt-0.5">
+              <p className="text-xs text-[#B9B9BD] mt-0.5">
                 {t.analytics.charts.monthlyPerMachineSub}
               </p>
             </div>
             {activeMonth && (
-              <span className="text-xs font-mono tabular-nums text-[#777777]">
+              <span className="text-xs font-mono tabular-nums text-[#E8D69C]">
                 {activeMonth.label} · {activeMonth.total} {bottleWord(activeMonth.total)}
               </span>
             )}
           </div>
 
           <div className="overflow-x-auto pb-1">
-            <div className="min-w-[300px] grid gap-2 sm:gap-3 items-end h-48 pt-4"
+            <div
+              className="min-w-[300px] grid gap-2 sm:gap-3 items-end h-48 pt-4"
               style={{ gridTemplateColumns: `repeat(${monthlySeries.length}, minmax(0, 1fr))` }}
             >
               {monthlySeries.map((ms) => {
@@ -610,7 +611,7 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
                   >
                     <span
                       className={`text-[11px] font-mono font-semibold tabular-nums leading-none ${
-                        isSelected ? 'text-[#202124]' : 'text-[#777777]'
+                        isSelected ? 'text-[#E8D69C]' : 'text-[#B9B9BD]'
                       }`}
                     >
                       {ms.total}
@@ -621,7 +622,7 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
                         className="w-full flex flex-col-reverse rounded-t-md overflow-hidden"
                         style={{
                           height: `${heightPct}%`,
-                          backgroundColor: ms.total === 0 ? '#F0EEE8' : undefined,
+                          backgroundColor: ms.total === 0 ? '#242429' : undefined,
                         }}
                       >
                         {ms.total > 0 &&
@@ -644,7 +645,7 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
 
                     <span
                       className={`text-[11px] leading-none whitespace-nowrap ${
-                        isSelected ? 'font-bold text-[#202124]' : 'font-medium text-[#777777]'
+                        isSelected ? 'font-bold text-white' : 'font-medium text-[#B9B9BD]'
                       }`}
                     >
                       {ms.shortLabel}
@@ -656,9 +657,9 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
           </div>
 
           {/* Interactive Legend + Active Month Breakdown */}
-          <div className="flex flex-wrap gap-x-4 gap-y-2 pt-3 border-t border-[#F0EEE8] text-xs">
+          <div className="flex flex-wrap gap-x-4 gap-y-2 pt-3 border-t border-[#29292D] text-xs">
             {PHYSICAL_MACHINES.map((m) => (
-              <div key={m.id} className="inline-flex items-center gap-1.5 text-[#555555]">
+              <div key={m.id} className="inline-flex items-center gap-1.5 text-[#B9B9BD]">
                 <span
                   className="h-2.5 w-2.5 rounded-xs shrink-0"
                   style={{ backgroundColor: MACHINE_CHART_COLORS[m.id] }}
@@ -666,7 +667,7 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
                 />
                 <span>{m.shortName}</span>
                 {activeMonth && (
-                  <span className="font-mono font-semibold tabular-nums text-[#202124]">
+                  <span className="font-mono font-semibold tabular-nums text-white">
                     {activeMonth.byMachine[m.id]}
                   </span>
                 )}
@@ -676,12 +677,12 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
         </div>
 
         {/* Chart 2: Comparison Across the 6 Machines */}
-        <div className="bg-white border border-[#EAE8E1] rounded-2xl p-5 sm:p-6 space-y-4">
+        <div className="bg-[#151518] border border-[#29292D] rounded-2xl p-5 sm:p-6 space-y-4 shadow-[0_8px_24px_rgba(0,0,0,0.22)]">
           <div>
-            <h2 className="text-base font-bold text-[#202124]">
+            <h2 className="text-base font-bold text-white">
               {t.analytics.charts.machineComparison}
             </h2>
-            <p className="text-xs text-[#777777] mt-0.5">
+            <p className="text-xs text-[#B9B9BD] mt-0.5">
               {t.analytics.charts.machineComparisonSub}
             </p>
           </div>
@@ -691,14 +692,14 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
               const qty = machineStatsMap[m.id].total;
               const widthPct = maxMachineTotal > 0 ? (qty / maxMachineTotal) * 100 : 0;
               return (
-                <div key={m.id} className="space-y-1">
+                <div key={m.id} className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-medium text-[#202124] truncate">{m.name}</span>
-                    <span className="font-mono font-semibold tabular-nums text-[#202124] shrink-0">
+                    <span className="font-medium text-white truncate">{m.name}</span>
+                    <span className="font-mono font-semibold tabular-nums text-[#E8D69C] shrink-0">
                       {qty}
                     </span>
                   </div>
-                  <div className="h-2.5 w-full rounded-full bg-[#F2F1EC] overflow-hidden">
+                  <div className="h-2.5 w-full rounded-full bg-[#242429] overflow-hidden">
                     <div
                       className="h-full rounded-full transition-all duration-300"
                       style={{
@@ -716,18 +717,18 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
         {/* Chart 3 & 4 Stacked: By Bottle Size + By Material */}
         <div className="grid grid-cols-1 gap-4">
           {/* By Bottle Size */}
-          <div className="bg-white border border-[#EAE8E1] rounded-2xl p-5 sm:p-6 space-y-4">
+          <div className="bg-[#151518] border border-[#29292D] rounded-2xl p-5 sm:p-6 space-y-4 shadow-[0_8px_24px_rgba(0,0,0,0.22)]">
             <div>
-              <h2 className="text-base font-bold text-[#202124]">
+              <h2 className="text-base font-bold text-white">
                 {t.analytics.charts.bySize}
               </h2>
-              <p className="text-xs text-[#777777] mt-0.5">
+              <p className="text-xs text-[#B9B9BD] mt-0.5">
                 {t.analytics.charts.bySizeSub}
                 {unassignedBottles > 0 ? ` · ${t.analytics.includesHistorical}` : ''}
               </p>
             </div>
 
-            <div className="h-4 w-full rounded-full bg-[#F2F1EC] overflow-hidden flex">
+            <div className="h-4 w-full rounded-full bg-[#242429] overflow-hidden flex">
               {sizeTotal > 0 && (
                 <>
                   <div
@@ -736,7 +737,7 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
                     title={`1.5 kg: ${breakdownTotals.size15}`}
                   />
                   <div
-                    className="h-full transition-all duration-300 bg-[#202124]"
+                    className="h-full transition-all duration-300 bg-[#E91E63]"
                     style={{ width: `${size3Pct}%` }}
                     title={`3 kg: ${breakdownTotals.size3}`}
                   />
@@ -745,21 +746,21 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-sm">
-              <div className="flex items-center justify-between gap-2 rounded-xl bg-[#FAF9F6] border border-[#F0EEE8] px-3.5 py-2.5">
-                <span className="inline-flex items-center gap-2 text-xs font-medium text-[#555555]">
+              <div className="flex items-center justify-between gap-2 rounded-xl bg-[#0F0F12] border border-[#29292D] px-3.5 py-2.5">
+                <span className="inline-flex items-center gap-2 text-xs font-medium text-[#B9B9BD]">
                   <span className="h-2.5 w-2.5 rounded-xs bg-[#C9A227]" aria-hidden="true" />
                   1.5 kg
                 </span>
-                <span className="font-mono font-bold tabular-nums text-[#202124]">
+                <span className="font-mono font-bold tabular-nums text-white">
                   {breakdownTotals.size15}
                 </span>
               </div>
-              <div className="flex items-center justify-between gap-2 rounded-xl bg-[#FAF9F6] border border-[#F0EEE8] px-3.5 py-2.5">
-                <span className="inline-flex items-center gap-2 text-xs font-medium text-[#555555]">
-                  <span className="h-2.5 w-2.5 rounded-xs bg-[#202124]" aria-hidden="true" />
+              <div className="flex items-center justify-between gap-2 rounded-xl bg-[#0F0F12] border border-[#29292D] px-3.5 py-2.5">
+                <span className="inline-flex items-center gap-2 text-xs font-medium text-[#B9B9BD]">
+                  <span className="h-2.5 w-2.5 rounded-xs bg-[#E91E63]" aria-hidden="true" />
                   3 kg
                 </span>
-                <span className="font-mono font-bold tabular-nums text-[#202124]">
+                <span className="font-mono font-bold tabular-nums text-white">
                   {breakdownTotals.size3}
                 </span>
               </div>
@@ -767,27 +768,27 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
           </div>
 
           {/* By Material */}
-          <div className="bg-white border border-[#EAE8E1] rounded-2xl p-5 sm:p-6 space-y-4">
+          <div className="bg-[#151518] border border-[#29292D] rounded-2xl p-5 sm:p-6 space-y-4 shadow-[0_8px_24px_rgba(0,0,0,0.22)]">
             <div>
-              <h2 className="text-base font-bold text-[#202124]">
+              <h2 className="text-base font-bold text-white">
                 {t.analytics.charts.byMaterial}
               </h2>
-              <p className="text-xs text-[#777777] mt-0.5">
+              <p className="text-xs text-[#B9B9BD] mt-0.5">
                 {t.analytics.charts.byMaterialSub}
                 {unassignedBottles > 0 ? ` · ${t.analytics.includesHistorical}` : ''}
               </p>
             </div>
 
-            <div className="h-4 w-full rounded-full bg-[#F2F1EC] overflow-hidden flex">
+            <div className="h-4 w-full rounded-full bg-[#242429] overflow-hidden flex">
               {matTotal > 0 && (
                 <>
                   <div
-                    className="h-full transition-all duration-300 bg-[#E6D28A]"
+                    className="h-full transition-all duration-300 bg-[#E8D69C]"
                     style={{ width: `${supportPct}%` }}
                     title={`${t.common.support}: ${breakdownTotals.support}`}
                   />
                   <div
-                    className="h-full transition-all duration-300 bg-[#9F7A16]"
+                    className="h-full transition-all duration-300 bg-[#C9A227]"
                     style={{ width: `${partPct}%` }}
                     title={`${t.common.part}: ${breakdownTotals.part}`}
                   />
@@ -796,21 +797,21 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-sm">
-              <div className="flex items-center justify-between gap-2 rounded-xl bg-[#FAF9F6] border border-[#F0EEE8] px-3.5 py-2.5">
-                <span className="inline-flex items-center gap-2 text-xs font-medium text-[#555555]">
-                  <span className="h-2.5 w-2.5 rounded-xs bg-[#E6D28A]" aria-hidden="true" />
+              <div className="flex items-center justify-between gap-2 rounded-xl bg-[#0F0F12] border border-[#29292D] px-3.5 py-2.5">
+                <span className="inline-flex items-center gap-2 text-xs font-medium text-[#B9B9BD]">
+                  <span className="h-2.5 w-2.5 rounded-xs bg-[#E8D69C]" aria-hidden="true" />
                   {t.common.support}
                 </span>
-                <span className="font-mono font-bold tabular-nums text-[#202124]">
+                <span className="font-mono font-bold tabular-nums text-white">
                   {breakdownTotals.support}
                 </span>
               </div>
-              <div className="flex items-center justify-between gap-2 rounded-xl bg-[#FAF9F6] border border-[#F0EEE8] px-3.5 py-2.5">
-                <span className="inline-flex items-center gap-2 text-xs font-medium text-[#555555]">
-                  <span className="h-2.5 w-2.5 rounded-xs bg-[#9F7A16]" aria-hidden="true" />
+              <div className="flex items-center justify-between gap-2 rounded-xl bg-[#0F0F12] border border-[#29292D] px-3.5 py-2.5">
+                <span className="inline-flex items-center gap-2 text-xs font-medium text-[#B9B9BD]">
+                  <span className="h-2.5 w-2.5 rounded-xs bg-[#C9A227]" aria-hidden="true" />
                   {t.common.part}
                 </span>
-                <span className="font-mono font-bold tabular-nums text-[#202124]">
+                <span className="font-mono font-bold tabular-nums text-white">
                   {breakdownTotals.part}
                 </span>
               </div>
@@ -821,9 +822,9 @@ export const MachineAnalyticsView: React.FC<MachineAnalyticsViewProps> = ({
 
       {/* Honest Notice for Historical Unassigned Records */}
       {unassignedBottles > 0 && (
-        <div className="rounded-2xl border border-[#EAE8E1] bg-white px-5 py-3.5 text-xs text-[#777777] flex flex-wrap items-center gap-1.5">
-          <span className="font-semibold text-[#202124]">{t.analytics.unassignedNote}:</span>
-          <span className="font-mono font-semibold tabular-nums text-[#202124]">
+        <div className="rounded-2xl border border-[#29292D] bg-[#151518] px-5 py-3.5 text-xs text-[#B9B9BD] flex flex-wrap items-center gap-1.5">
+          <span className="font-semibold text-[#E8D69C]">{t.analytics.unassignedNote}:</span>
+          <span className="font-mono font-semibold tabular-nums text-white">
             {unassignedBottles}
           </span>
           <span>{t.analytics.historicalCount}</span>

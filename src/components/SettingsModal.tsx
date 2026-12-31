@@ -123,7 +123,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#202124]/50 p-0 sm:p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 p-0 sm:p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="settings-modal-title"
@@ -133,62 +133,62 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
         }
       }}
     >
-      <div className="w-full sm:max-w-2xl max-h-[92dvh] flex flex-col rounded-t-2xl sm:rounded-2xl bg-white border border-[#EAE8E1] shadow-xl overflow-hidden">
+      <div className="w-full sm:max-w-2xl max-h-[92dvh] flex flex-col rounded-t-2xl sm:rounded-2xl bg-[#151518] border border-[#29292D] shadow-2xl overflow-hidden">
         {/* Sticky Modal Header */}
-        <div className="flex items-center justify-between border-b border-[#EAE8E1] px-6 py-4 shrink-0 bg-white">
+        <div className="flex items-center justify-between border-b border-[#29292D] px-6 py-4 shrink-0 bg-[#151518]">
           <h2
             id="settings-modal-title"
-            className="text-lg font-semibold tracking-tight text-[#202124]"
+            className="text-lg font-semibold tracking-tight text-white"
           >
             {t.settings.title}
           </h2>
-            <button
-              type="button"
-              disabled={busy}
-              onClick={onClose}
-              aria-label={t.common.close}
-              className="flex h-11 w-11 items-center justify-center rounded-xl text-[#777777] transition-colors hover:bg-[#F7F7F5] hover:text-[#202124]"
-            >
-              <X className="h-5 w-5" />
-            </button>
-          </div>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={onClose}
+            aria-label={t.common.close}
+            className="flex h-11 w-11 items-center justify-center rounded-xl text-[#B9B9BD] transition-colors hover:bg-[#1F1F24] hover:text-white cursor-pointer"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
 
-          {/* Scrollable Body */}
-          <div className="overflow-y-auto p-6 space-y-8 pb-safe">
-            {/* Section 1: Google Sheets Connection */}
-            <section className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h3 className="text-base font-semibold text-[#202124]">
-                    {t.settings.sheetsSection}
-                  </h3>
-                  <p className="mt-0.5 text-sm text-[#777777]">
-                    {t.settings.sheetsDescription}
-                  </p>
-                </div>
-                <span
-                  className={`text-xs font-semibold ${
-                    sheetsConnected ? 'text-[#166534]' : 'text-[#777777]'
-                  }`}
-                >
-                  {sheetsConnected ? t.settings.connected : t.settings.notConnected}
-                </span>
+        {/* Scrollable Body */}
+        <div className="overflow-y-auto p-6 space-y-8 pb-safe">
+          {/* Section 1: Google Sheets Connection */}
+          <section className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="text-base font-semibold text-white">
+                  {t.settings.sheetsSection}
+                </h3>
+                <p className="mt-0.5 text-sm text-[#B9B9BD]">
+                  {t.settings.sheetsDescription}
+                </p>
               </div>
+              <span
+                className={`text-xs font-semibold ${
+                  sheetsConnected ? 'text-[#4ADE80]' : 'text-[#B9B9BD]'
+                }`}
+              >
+                {sheetsConnected ? t.settings.connected : t.settings.notConnected}
+              </span>
+            </div>
 
-              {(urlError || syncError) && (
-                <div
-                  role="alert"
-                  className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-sm text-[#991B1B]"
-                >
-                  {urlError || syncError}
-                </div>
-              )}
+            {(urlError || syncError) && (
+              <div
+                role="alert"
+                className="rounded-xl border border-[#5C2429] bg-[#241315] px-4 py-3 text-sm text-[#FCA5A5]"
+              >
+                {urlError || syncError}
+              </div>
+            )}
 
             <form onSubmit={handleSaveConnection} className="space-y-3.5">
               <div>
                 <label
                   htmlFor="apps-script-url"
-                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#777777]"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em] text-[#B9B9BD]"
                 >
                   {t.settings.appsScriptUrl}
                 </label>
@@ -201,17 +201,17 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                     if (urlError) setUrlError(null);
                   }}
                   placeholder={t.settings.appsScriptPlaceholder}
-                  className="h-11 w-full rounded-xl border border-[#EAE8E1] bg-white px-3.5 text-sm text-[#202124] placeholder:text-[#999999] focus:border-[#9F7A16] focus:outline-none focus:ring-2 focus:ring-[#E6D28A]"
+                  className="h-11 w-full rounded-xl border border-[#29292D] bg-[#0F0F12] px-3.5 text-sm text-white placeholder:text-[#7D7D84] focus:border-[#C9A227] focus:outline-none focus:ring-2 focus:ring-[#C9A227]/25"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="spreadsheet-id"
-                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#777777]"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em] text-[#B9B9BD]"
                 >
                   {t.settings.spreadsheetId}{' '}
-                  <span className="font-normal normal-case text-[#999999]">
+                  <span className="font-normal normal-case text-[#8A8A90]">
                     ({t.settings.spreadsheetIdOptional})
                   </span>
                 </label>
@@ -221,7 +221,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                   value={spreadsheetId}
                   onChange={(e) => setSpreadsheetId(e.target.value)}
                   placeholder="1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms"
-                  className="h-11 w-full rounded-xl border border-[#EAE8E1] bg-white px-3.5 text-sm font-mono text-[#202124] placeholder:text-[#999999] focus:border-[#9F7A16] focus:outline-none focus:ring-2 focus:ring-[#E6D28A]"
+                  className="h-11 w-full rounded-xl border border-[#29292D] bg-[#0F0F12] px-3.5 text-sm font-mono text-white placeholder:text-[#7D7D84] focus:border-[#C9A227] focus:outline-none focus:ring-2 focus:ring-[#C9A227]/25"
                 />
               </div>
 
@@ -229,7 +229,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                 <button
                   type="submit"
                   disabled={busy}
-                  className="min-h-[44px] inline-flex items-center justify-center rounded-xl bg-[#C9A227] px-5 text-sm font-semibold text-[#202124] transition-colors hover:bg-[#9F7A16] hover:text-white disabled:opacity-50"
+                  className="min-h-[44px] inline-flex items-center justify-center rounded-xl bg-[#C9A227] px-5 text-sm font-semibold text-[#0B0B0D] transition-colors hover:bg-[#D8B45A] disabled:opacity-50 cursor-pointer"
                 >
                   {t.settings.saveConnection}
                 </button>
@@ -238,12 +238,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                   type="button"
                   disabled={busy || !sheetsConnected}
                   onClick={() => initializeSheets()}
-                  className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl border border-[#EAE8E1] bg-white px-4 text-sm font-medium text-[#202124] transition-colors hover:bg-[#F7F7F5] disabled:opacity-40"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl border border-[#29292D] bg-[#0F0F12] px-4 text-sm font-medium text-white transition-colors hover:border-[#C9A227]/50 disabled:opacity-40 cursor-pointer"
                 >
                   {isSyncing ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <Loader2 className="h-4 w-4 animate-spin text-[#D8B45A]" />
                   ) : (
-                    <Database className="h-4 w-4" />
+                    <Database className="h-4 w-4 text-[#D8B45A]" />
                   )}
                   <span>{t.settings.initializeSheets}</span>
                 </button>
@@ -252,21 +252,21 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                   type="button"
                   disabled={busy || !sheetsConnected}
                   onClick={() => refreshFromSheets(false)}
-                  className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl border border-[#EAE8E1] bg-white px-4 text-sm font-medium text-[#202124] transition-colors hover:bg-[#F7F7F5] disabled:opacity-40"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl border border-[#29292D] bg-[#0F0F12] px-4 text-sm font-medium text-white transition-colors hover:border-[#C9A227]/50 disabled:opacity-40 cursor-pointer"
                 >
-                  <RefreshCw className={`h-4 w-4 ${isSyncing ? 'animate-spin' : ''}`} />
+                  <RefreshCw className={`h-4 w-4 text-[#D8B45A] ${isSyncing ? 'animate-spin' : ''}`} />
                   <span>{t.settings.testAndSync}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleCopyScript}
-                  className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl border border-[#EAE8E1] bg-white px-4 text-sm font-medium text-[#202124] transition-colors hover:bg-[#F7F7F5]"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl border border-[#29292D] bg-[#0F0F12] px-4 text-sm font-medium text-white transition-colors hover:border-[#C9A227]/50 cursor-pointer"
                 >
                   {copiedScript ? (
-                    <Check className="h-4 w-4 text-[#166534]" />
+                    <Check className="h-4 w-4 text-[#4ADE80]" />
                   ) : (
-                    <Copy className="h-4 w-4" />
+                    <Copy className="h-4 w-4 text-[#D8B45A]" />
                   )}
                   <span>{copiedScript ? t.settings.scriptCopied : t.settings.copyScript}</span>
                 </button>
@@ -276,27 +276,27 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                     href={safeSpreadsheetUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl border border-[#EAE8E1] bg-white px-4 text-sm font-medium text-[#202124] transition-colors hover:bg-[#F7F7F5]"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl border border-[#29292D] bg-[#0F0F12] px-4 text-sm font-medium text-white transition-colors hover:border-[#C9A227]/50"
                   >
-                    <ExternalLink className="h-4 w-4" />
+                    <ExternalLink className="h-4 w-4 text-[#D8B45A]" />
                     <span>{t.settings.openSpreadsheet}</span>
                   </a>
                 )}
               </div>
             </form>
 
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-xs text-[#777777]">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-xs text-[#B9B9BD]">
               <span>{t.settings.pollingNote}</span>
-              <span className="tabular-nums">
+              <span className="tabular-nums text-[#E8D69C]">
                 {t.dashboard.lastSynced}: {formattedSync}
               </span>
             </div>
 
-            <div className="rounded-xl bg-[#F7F7F5] border border-[#EAE8E1] p-4 space-y-1.5">
-              <div className="text-xs font-semibold uppercase tracking-wide text-[#777777]">
+            <div className="rounded-xl bg-[#0F0F12] border border-[#29292D] p-4 space-y-1.5">
+              <div className="text-xs font-semibold uppercase tracking-[0.06em] text-[#E8D69C]">
                 {t.settings.deployStepsTitle}
               </div>
-              <ol className="list-decimal list-inside space-y-1 text-xs leading-relaxed text-[#777777]">
+              <ol className="list-decimal list-inside space-y-1 text-xs leading-relaxed text-[#B9B9BD]">
                 <li>{t.settings.deployStep1}</li>
                 <li>{t.settings.deployStep2}</li>
                 <li>{t.settings.deployStep3}</li>
@@ -305,24 +305,29 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
             </div>
           </section>
 
-          <hr className="border-[#EAE8E1]" />
+          <hr className="border-[#29292D]" />
 
           {/* Section 2: Low-Stock Minimums */}
           <section className="space-y-4">
             <div>
-              <h3 className="text-base font-semibold text-[#202124]">
+              <h3 className="text-base font-semibold text-white">
                 {t.settings.thresholdsSection}
               </h3>
-              <p className="mt-0.5 text-sm text-[#777777]">
+              <p className="mt-0.5 text-sm text-[#B9B9BD]">
                 {t.settings.thresholdsDescription}
               </p>
             </div>
 
             <form onSubmit={handleSaveThresholds} className="space-y-3">
-              <div className="divide-y divide-[#F0EEE8] rounded-xl border border-[#EAE8E1] bg-white">
+              <div className="divide-y divide-[#232328] rounded-xl border border-[#29292D] bg-[#0F0F12]">
                 {stockItems.map((item) => {
                   const cat = getCategoryMeta(item.machineCategory);
-                  const hex = getMaterialHexColor(item.machineCategory, item.materialType);
+                  const hex =
+                    item.color === 'Pink'
+                      ? '#E91E63'
+                      : item.color === 'Purple'
+                      ? '#9D6BFF'
+                      : getMaterialHexColor(item.machineCategory, item.materialType);
                   return (
                     <div
                       key={item.id}
@@ -330,21 +335,21 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <span
-                          className="h-3 w-3 shrink-0 rounded-full border border-[#D4D3CD]"
+                          className="h-3 w-3 shrink-0 rounded-full border border-white/25"
                           style={{ backgroundColor: hex }}
                           aria-hidden="true"
                         />
-                        <div className="min-w-0 truncate text-sm text-[#202124]">
+                        <div className="min-w-0 truncate text-sm text-white">
                           <span className="font-semibold">{cat.shortLabel}</span>
-                          <span className="mx-1.5 text-[#CCCCCC]">·</span>
+                          <span className="mx-1.5 text-[#6F6F76]">·</span>
                           <span>
                             {item.materialType === 'Support'
                               ? t.common.support
                               : t.common.part}{' '}
                             ({t.common.colors[item.color]})
                           </span>
-                          <span className="mx-1.5 text-[#CCCCCC]">·</span>
-                          <span className="tabular-nums text-[#777777]">
+                          <span className="mx-1.5 text-[#6F6F76]">·</span>
+                          <span className="tabular-nums text-[#B9B9BD]">
                             {item.bottleSize}
                           </span>
                         </div>
@@ -366,7 +371,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                               [item.id]: e.target.value,
                             }))
                           }
-                          className="h-10 w-20 rounded-xl border border-[#EAE8E1] bg-white px-2.5 text-center text-sm font-semibold tabular-nums text-[#202124] focus:border-[#9F7A16] focus:outline-none focus:ring-2 focus:ring-[#E6D28A]"
+                          className="h-10 w-20 rounded-xl border border-[#29292D] bg-[#151518] px-2.5 text-center text-sm font-semibold font-mono tabular-nums text-white focus:border-[#C9A227] focus:outline-none focus:ring-2 focus:ring-[#C9A227]/25"
                         />
                       </div>
                     </div>
@@ -378,7 +383,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                 <button
                   type="submit"
                   disabled={busy}
-                  className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#202124] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#33353A] disabled:opacity-50"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#C9A227] px-5 text-sm font-semibold text-[#0B0B0D] transition-colors hover:bg-[#D8B45A] disabled:opacity-50 cursor-pointer"
                 >
                   {isMutating && <Loader2 className="h-4 w-4 animate-spin" />}
                   <span>{t.settings.saveThresholds}</span>
@@ -387,14 +392,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
             </form>
           </section>
 
-          <hr className="border-[#EAE8E1]" />
+          <hr className="border-[#29292D]" />
 
           {/* Section 3: Language Selector */}
           <section className="space-y-3">
-            <h3 className="text-base font-semibold text-[#202124]">
+            <h3 className="text-base font-semibold text-white">
               {t.settings.languageSection}
             </h3>
-            <div className="inline-flex rounded-xl border border-[#EAE8E1] bg-[#F7F7F5] p-1">
+            <div className="inline-flex rounded-xl border border-[#29292D] bg-[#0F0F12] p-1">
               {languageOptions.map((opt) => {
                 const active = language === opt.code;
                 return (
@@ -404,8 +409,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                     onClick={() => setLanguage(opt.code)}
                     className={`min-h-[40px] min-w-[68px] rounded-lg px-4 text-sm font-semibold transition-colors cursor-pointer ${
                       active
-                        ? 'bg-[#202124] text-white'
-                        : 'text-[#777777] hover:text-[#202124]'
+                        ? 'bg-[#C9A227] text-[#0B0B0D]'
+                        : 'text-[#B9B9BD] hover:text-white'
                     }`}
                   >
                     {opt.label}
@@ -415,15 +420,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
             </div>
           </section>
 
-          <hr className="border-[#EAE8E1]" />
+          <hr className="border-[#29292D]" />
 
           {/* Section 4: Install App (PWA) */}
           <section className="space-y-3">
             <div>
-              <h3 className="text-base font-semibold text-[#202124]">
+              <h3 className="text-base font-semibold text-white">
                 {t.settings.installSection}
               </h3>
-              <p className="mt-0.5 text-sm text-[#777777]">
+              <p className="mt-0.5 text-sm text-[#B9B9BD]">
                 {t.settings.installDescription}
               </p>
             </div>

@@ -49,7 +49,7 @@ export const NotesView: React.FC<NotesViewProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center gap-3">
         <div className="relative flex-1">
           <Search
-            className="w-4 h-4 text-[#777770] absolute top-1/2 -translate-y-1/2 left-3.5 rtl:left-auto rtl:right-3.5 pointer-events-none"
+            className="w-4 h-4 text-[#8A8A90] absolute top-1/2 -translate-y-1/2 left-3.5 rtl:left-auto rtl:right-3.5 pointer-events-none"
             aria-hidden="true"
           />
           <input
@@ -58,7 +58,7 @@ export const NotesView: React.FC<NotesViewProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t.notes.searchPlaceholder}
-            className="w-full min-h-[44px] bg-white border border-[#EAE8E1] rounded-xl pl-10 pr-4 rtl:pl-4 rtl:pr-10 text-sm text-[#202124] placeholder:text-[#999999] focus:outline-none focus:ring-2 focus:ring-[#E6D28A] focus:border-[#C9A227]"
+            className="w-full min-h-[44px] bg-[#151518] border border-[#29292D] rounded-xl pl-10 pr-4 rtl:pl-4 rtl:pr-10 text-sm text-white placeholder:text-[#7D7D84] focus:outline-none focus:ring-2 focus:ring-[#C9A227]/25 focus:border-[#C9A227]"
           />
         </div>
 
@@ -66,7 +66,7 @@ export const NotesView: React.FC<NotesViewProps> = ({
           type="button"
           id="notes-add-btn"
           onClick={onOpenAddNote}
-          className="min-h-[44px] px-5 rounded-xl bg-[#C9A227] hover:bg-[#9F7A16] text-[#202124] hover:text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#202124]"
+          className="min-h-[44px] px-5 rounded-xl bg-[#C9A227] hover:bg-[#D8B45A] text-[#0B0B0D] text-sm font-semibold flex items-center justify-center gap-2 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8D69C] shadow-[0_6px_18px_rgba(201,162,39,0.18)]"
         >
           <Plus className="w-4 h-4 stroke-[2.5]" />
           <span>{t.notes.addNote}</span>
@@ -75,14 +75,14 @@ export const NotesView: React.FC<NotesViewProps> = ({
 
       {/* Notes List */}
       {filteredNotes.length === 0 ? (
-        <div className="bg-white border border-[#EAE8E1] rounded-2xl px-6 py-12 text-center space-y-3">
-          <StickyNote className="w-8 h-8 text-[#9F7A16] mx-auto opacity-80" aria-hidden="true" />
+        <div className="bg-[#151518] border border-[#29292D] rounded-2xl px-6 py-12 text-center space-y-3">
+          <StickyNote className="w-8 h-8 text-[#D8B45A] mx-auto opacity-85" aria-hidden="true" />
           <div className="space-y-1">
-            <h2 className="text-base font-bold text-[#202124]">
+            <h2 className="text-base font-bold text-white">
               {searchQuery.trim() ? t.notes.noMatches : t.notes.emptyTitle}
             </h2>
             {!searchQuery.trim() && (
-              <p className="text-sm text-[#777777] max-w-sm mx-auto">
+              <p className="text-sm text-[#B9B9BD] max-w-sm mx-auto">
                 {t.notes.emptySubtitle}
               </p>
             )}
@@ -91,28 +91,28 @@ export const NotesView: React.FC<NotesViewProps> = ({
             <button
               type="button"
               onClick={onOpenAddNote}
-              className="mt-2 min-h-[44px] px-5 rounded-xl bg-[#202124] hover:bg-[#33353A] text-white text-sm font-semibold transition-colors cursor-pointer"
+              className="mt-2 min-h-[44px] px-5 rounded-xl border border-[#C9A227]/45 bg-[#1B1810] hover:bg-[#C9A227] text-[#E8D69C] hover:text-[#0B0B0D] text-sm font-semibold transition-colors cursor-pointer"
             >
               {t.notes.addNote}
             </button>
           )}
         </div>
       ) : (
-        <div className="bg-white border border-[#EAE8E1] rounded-2xl divide-y divide-[#F0EEE8]">
+        <div className="space-y-3">
           {filteredNotes.map((note) => (
             <article
               key={note.id}
               id={`note-item-${note.id}`}
-              className="p-4 sm:p-5 flex items-start justify-between gap-4"
+              className="bg-[#151518] border border-[#29292D] hover:border-[#C9A227]/30 transition-colors rounded-2xl p-4 sm:p-5 flex items-start justify-between gap-4 shadow-[0_8px_24px_rgba(0,0,0,0.18)]"
             >
-              <div className="min-w-0 flex-1 space-y-1.5">
-                <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                  <h2 className="text-sm font-bold text-[#202124]">{note.partnerName}</h2>
-                  <span className="text-xs font-mono tabular-nums text-[#777777]">
+              <div className="min-w-0 flex-1 space-y-2">
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                  <h2 className="text-sm font-bold text-white">{note.partnerName}</h2>
+                  <span className="text-xs font-mono tabular-nums text-[#D8B45A]">
                     {formatShortDate(note.date)}
                   </span>
                 </div>
-                <p className="text-sm text-[#333330] whitespace-pre-wrap leading-relaxed break-words">
+                <p className="text-sm text-[#B9B9BD] whitespace-pre-wrap leading-relaxed break-words">
                   {note.note}
                 </p>
               </div>
@@ -124,7 +124,7 @@ export const NotesView: React.FC<NotesViewProps> = ({
                   disabled={isMutating}
                   onClick={() => onOpenEditNote(note)}
                   aria-label={`${t.common.edit}: ${note.partnerName}`}
-                  className="min-h-[40px] min-w-[40px] rounded-lg border border-[#EAE8E1] bg-[#FFFFFF] hover:bg-[#F7F7F5] text-[#555550] hover:text-[#202124] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A227]"
+                  className="min-h-[40px] min-w-[40px] rounded-xl border border-[#29292D] bg-[#0F0F12] hover:border-[#C9A227]/50 hover:text-[#E8D69C] text-[#B9B9BD] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A227]"
                 >
                   <Pencil className="w-4 h-4" />
                 </button>
@@ -134,7 +134,7 @@ export const NotesView: React.FC<NotesViewProps> = ({
                   disabled={isMutating}
                   onClick={() => setPendingDelete(note)}
                   aria-label={`${t.common.delete}: ${note.partnerName}`}
-                  className="min-h-[40px] min-w-[40px] rounded-lg border border-[#EAE8E1] bg-[#FFFFFF] hover:bg-[#FEF2F2] text-[#555550] hover:text-[#991B1B] hover:border-[#FECACA] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B]"
+                  className="min-h-[40px] min-w-[40px] rounded-xl border border-[#29292D] bg-[#0F0F12] hover:bg-[#241315] text-[#B9B9BD] hover:text-[#F87171] hover:border-[#7F2F36] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F87171]"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
