@@ -1,0 +1,6 @@
+{
+  "name": "Jewelry Wax & Resin Stock Management",
+  "description": "Professional 3D printing wax and resin inventory, machine consumption, and loan tracking system synchronized with Google Sheets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
